@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Git Commit Analyzer
+
+A modern web application that analyzes GitHub and GitLab repositories to visualize commit statistics and discover who contributes the most to your projects.
+
+## Features
+
+- 🎨 **Modern Dark Theme**: Professional, responsive design with a beautiful dark theme
+- 📊 **Interactive Charts**: Bar charts and doughnut charts showing commit distribution
+- 🔍 **Repository Analysis**: Supports both GitHub and GitLab public repositories
+- 📈 **Detailed Statistics**: Shows total commits, contributors, and top contributor
+- 🚀 **Fast Performance**: Built with Next.js and optimized for speed
+- 📱 **Responsive Design**: Works perfectly on desktop, tablet, and mobile devices
+- ⚡ **Real-time Analysis**: Fetches and processes commit data in real-time
+
+## Tech Stack
+
+- **Frontend**: Next.js 15, React, TypeScript
+- **Styling**: Tailwind CSS
+- **Charts**: Chart.js with react-chartjs-2
+- **Icons**: Lucide React + Custom GitHub/GitLab logos
+- **API**: Next.js API Routes
+- **HTTP Client**: Axios
+- **Deployment**: Vercel-ready
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+
+- npm or yarn
+
+### Installation
+
+1. Clone the repository
+2. Install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Add your GitHub and GitLab logos to the `public` folder:
+   - `public/github-icon.png` (GitHub logo)
+   - `public/gitlab-icon.svg` (GitLab logo)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+4. Start the development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+5. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-## Learn More
+### Building for Production
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+npm start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Usage
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Enter Repository URL**: Paste a GitHub or GitLab repository URL
+   - Example: `https://github.com/facebook/react`
+   - Example: `https://gitlab.com/gitlab-org/gitlab`
 
-## Deploy on Vercel
+2. **Analyze**: Click the "Analyze Repository" button
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. **View Results**: See interactive charts and detailed statistics
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment on Vercel
+
+This app is optimized for Vercel deployment with included `vercel.json` configuration.
+
+## API Endpoints
+
+### POST /api/analyze
+
+Analyzes a repository and returns commit statistics.
+
+## Features in Detail
+
+### Error Handling
+- Invalid repository URLs
+- Private repositories
+- API rate limits
+- Network timeouts
+- Repository not found
+
+### Performance Optimizations
+- Request timeouts (30 seconds)
+- Pagination limits (max 1000 commits)
+- Efficient data processing
+- Responsive loading states
